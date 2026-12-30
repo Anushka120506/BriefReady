@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BriefReady — Evidence-led project clarity
+
+**Team:** TRIPLE A (Anushka Gupta – Team Leader, Aryan Rathore, Aarush Gupta)
+
+BriefReady converts vague, incomplete, and unstructured client project requests into structured, evidence-backed, editable project briefs and A4 PDF reports—without requiring any paid external AI API.
+
+## Key Features
+- **Evidence-led Requirement Classification:** Separates confirmed requirements from vague or subjective wording while preserving exact `sourceQuote` evidence.
+- **Context-Aware Missing Decisions:** Detects genuinely missing project decisions (deadline, budget, pages/screens, content responsibility, target audience, technology, roles, definition of done, payments, authentication, integrations) while recognizing equivalent wording and connecting urgency terms (e.g., `ASAP`) to unconfirmed deadlines.
+- **Deliverables Checklist:** Extracts requested project deliverables separately from functional requirements, with interactive review checkboxes and completion progress.
+- **Prioritised Client Questions:** Generates deduplicated `HIGH`, `MEDIUM`, and `LOW` priority clarification questions linked to their triggering missing decision or unclear phrase.
+- **Editable Brief & A4 PDF Export:** Auto-generates a project title (editable), supports live brief editing, one-click copying, and clean browser-based A4 PDF export.
+
+## Tech Stack
+- **Framework:** Next.js 16 (App Router) + React 19 + TypeScript
+- **Styling:** Tailwind CSS v4 + Lucide React
+- **Backend:** Deterministic rule-based analysis engine at `POST /api/analyze`
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Production Build
+```bash
+npm run build
+npm run start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## API Endpoint
+- **`POST /api/analyze`**
+  - Request JSON: `{ "request": "<10–12,000 characters>" }`
+  - Responses: `200` (structured analysis), `400` (validation/JSON error), `500` (unexpected server error).
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Known Limitations
+- The analysis engine uses deterministic regex and heuristic rules rather than an external LLM, so unusual phrasing or implicit requirements should always be reviewed with the client.
